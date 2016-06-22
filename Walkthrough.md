@@ -153,3 +153,62 @@ This is a more complex template (to represent our home page/primary landing page
 This template defines how we'll be rendering individual posts, and is similar in structure to our `home.html` template in how it overrides the `base.html` page, but defines different inner content inside the `body` block.
 
 You'll notice that we're passing the `post.content` variable contents through the `safe` filter here - this is because our Markdown content is generated as pure HTML, and the Jinja2 templating engine automatically escapes HTML content by default. We're telling Jinja2 here that our `post.content` field's contents are safe to render without escaping here.
+
+## Step 6: Tie it all together with views
+Views allow you to tell **Statik** how to render the various different URLs of your static web site. They can either be simple, or complex. Simple views specify how to render a specific URL (e.g. if you're rendering the home page, or an about page), whereas complex views define *recipes* for collections of views (e.g. if you're rendering a whole bunch of `Post` instances).
+
+#### Sample view: `views/home.yml`
+```yaml
+path: /
+template: home     # The .html is automatically added by Statik
+context:
+  static:
+    page-title: Welcome to my blog
+  dynamic:
+    posts: session.query(Post).filter(Post.published != None).order_by(Post.published.desc()).all()
+```
+
+There's a lot going on here in one little view, so let's walk through it:
+* `path: /` - This defines which relative URL (relative to the base path) we're rendering. As you can see, this is a
+  *simple* view, as it only defines a single path.
+* `template: home` - This defines which template to use in our `templates` folder when rendering this view. **Statik**
+  will automatically add the `.html` extension when looking for the template in your `templates` folder, so this refers
+  to our `templates/home.html` template that we defined in our previous step.
+* `context:` - This section defines "context" variables which are passed into the Jinja2 template renderer.
+* `  static:` - This defines "static" context variables passed in as-is into the Jinja2 template rendered. If a variable
+  is defined under this section, like the `page-title` variable, its value will be passed into the template engine
+  as-is.
+* `  dynamic:` - This is where some real magic happens. Variables defined as being "dynamic" are assumed to be
+  [SQLAlchemy ORM queries](http://docs.sqlalchemy.org/en/rel_1_0/orm/tutorial.html), and are therefore actually just
+  Python code that's executed to populate these dynamic variables. **Statik** makes a `session` variable available, which
+  is an ORM session to access the in-memory SQLite database once all models and data have been populated. You can then
+  refer to each of your defined models by their name, as they are also made available when defining your queries.
+
+#### Sample view: `views/post.yml`
+```yaml
+path:
+  template: /{{ post.published|date("%Y/%m/%d") }}/{{ post.slug }}
+  for-each:
+    post: session.query(Post).filter(Post.published != None).all()
+template: post
+```
+
+This is an example of a *complex* view, where a recipe for a path is given.
+* `path: template:` - This defines the template for the URL we're going to render. It's just a Jinja2 template.
+* `path: for-each:` - We can define **one** variable here (we've defined one called `post`), where its value is
+  a SQLAlchemy ORM query. Here we're basically getting a list of all of the posts that have been published
+  already. **Statik** will render this view for each of these instances, and will render each one according to
+  the template defined in `template:` above.
+* `template:` - This is the template for the view itself, or how we're going to render each post. Here, we've
+  specified to use the `templates/post.html` file to render each post.
+
+**NOTE**: Remember how, in our `templates/home.html` file we used the `{% url %}` tag to refer to the `post` view? Well, this is the view we're referring to (`views/post.yml`). **Statik** will take the `post` instance from the `home.html` template and pass it into this `views/post.yml` view in order to compute the post's URL from the view recipe.
+
+## Step 7: Build your project!
+Now, we're ready to build the project.
+
+```bash
+> statik
+```
+
+Now check your project's directory for a `public/` folder - that's where we've generated the new static site.
