@@ -11,6 +11,12 @@ views/     - Configuration setting up your views (i.e. how your URLs/data/templa
 assets/    - All of the static files (JavaScript/CSS/images/etc.) for your project will go here.
 ```
 
+Fortunately, **Statik** provides a `quickstart` command to create all of this for you:
+
+```bash
+> statik -p /path/to/new/project --quickstart
+```
+
 ## Step 2: Set up your project configuration
 Create a `config.yml` file in the root of your project, with the following (YAML) format:
 
