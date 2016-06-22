@@ -5,7 +5,7 @@
 ## Contents
 * [Installation](Installation)
 * [Simple project setup walk-through](Walkthrough)
-* Models
+* [Models](Models)
 * Data
 * Templating engine
 * Views
