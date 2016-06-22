@@ -87,7 +87,7 @@ tags: Tag[] -> posts
 
 ```yml
 # models/Tag.yml
-name: String
+tag-name: String
 ```
 
 The syntax `<ForeignModel>[]` with the `[]` brackets indicates to **Statik** that this field must be considered to be a many-to-many relationship. As you can also see in the example above, the `Tag` model will now have a *reverse* relationship called `posts` for easy lookup of the posts associated with the tag:
