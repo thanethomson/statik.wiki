@@ -19,16 +19,16 @@ project-name: My Project's Name
 base-path: /
 ```
 
-### `project-name`
+#### `project-name`
 This is purely for informational purposes.
 
-### `base-path`
+#### `base-path`
 Sometimes you'll want to serve your generated static site from a non-root location on your web server (e.g. `http://somewhere.com/mysite/` instead of from `http://somewhere.com`). **Statik** generates URLs in a relative manner, so this `base-path` value is prepended to all generated URLs in your templates.
 
 ## Step 3: Define your data models
 **Statik** uses [SQLAlchemy](http://www.sqlalchemy.org/) under the hood to build up an in-memory SQLite database from which your views and templates can execute queries. You define your models in YAML format.
 
-### Sample model: `models/Post.yml`
+#### Sample model: `models/Post.yml`
 ```yaml
 title: String
 slug: String
@@ -38,7 +38,7 @@ published: DateTime
 content: Content
 ```
 
-### Sample model: `models/Author.yml`
+#### Sample model: `models/Author.yml`
 ```yaml
 first-name: String
 last-name: String
@@ -46,6 +46,8 @@ email: String
 ```
 
 These will be converted into SQL database tables in your in-memory SQLite database while building your project.
+
+**IMPORTANT**: All field names will have their dashes (-) replaced by underscores (_) when creating the in-memory database. So `first-name` will become `first_name`.
 
 ## Step 4: Define your data
 So now that you've defined what your database "tables" will be, you need some data in those tables to make your site useful. Data can either be defined in YAML format, or in [Markdown](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet) format.
@@ -58,3 +60,14 @@ data/Post/   - Where your site's "Post" model instances will be stored.
 ```
 
 Each `.yml` or `.md` file in each of those folders will represent an instance of the relevant model, with the file name of the file itself becoming the *primary key* of that particular instance. So, a file called `michael.yml` in the `data/Author` folder will be inserted as an entry whose primary key is `michael` into the `Author` in-memory database table.
+
+By default, all primary key fields for all models are `String` fields with the field name `pk`.
+
+#### Sample instance: `data/Author/michael.yml`
+```yaml
+first-name: Michael
+last-name: Anderson
+email: manderson@somewhere.com
+```
+
+This defines an `Author` model instance, where the `pk` (primary key) field will be `michael` (as per the file name, minus the extension), and the 3 fields of the model will be populated (`first_name`, `last_name`, `email`).
