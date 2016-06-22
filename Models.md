@@ -22,6 +22,9 @@ The following standard field types are currently supported:
 * `Boolean` - Simple boolean true/false value field
 * `Content` - A `Text` field whose contents are automatically interpreted as Markdown content from the main content of a Markdown file.
 
+## Primary Keys
+By default, every model will have a `pk` field of type `String` added to it when it is created. This field will be populated with the file name (minus the extension) of the model instance file in your `data/` folder.
+
 ## One-to-Many and Many-to-One Relationships
 Standard SQL foreign key relationships are supported in the following way: if you have two models defined, say `Post` and `Author`, where `Author` is defined as:
 
