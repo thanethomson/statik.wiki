@@ -71,3 +71,19 @@ email: manderson@somewhere.com
 ```
 
 This defines an `Author` model instance, where the `pk` (primary key) field will be `michael` (as per the file name, minus the extension), and the 3 fields of the model will be populated (`first_name`, `last_name`, `email`).
+
+#### Sample instance: `data/Post/2016-06-22-my-first-post.md`
+```md
+---
+title: My first post
+slug: my-first-post
+summary: A little summary about my first post
+author: michael
+published: 2016-06-22
+---
+
+This is the **Markdown** content that will automatically be inserted into the
+`content` field of the model instance, because the `content` field is of type
+`Content` (which, by the way, is translated into a SQLite `TEXT` field in the
+in-memory database).
+```
