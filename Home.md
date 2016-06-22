@@ -6,6 +6,6 @@
 * [Installation](Installation)
 * [Simple project setup walk-through](Walkthrough)
 * [Models](Models)
-* Data
+* [Data](Data)
 * Templating engine
 * Views
