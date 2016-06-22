@@ -3,7 +3,7 @@
 **Please note**: This documentation is currently heavily under construction.
 
 ## Contents
-* Installation
+* [Installation](Installation)
 * Quick start guide
 * Models
 * Data
