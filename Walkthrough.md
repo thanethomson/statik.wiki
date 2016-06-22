@@ -87,3 +87,69 @@ This is the **Markdown** content that will automatically be inserted into the
 `Content` (which, by the way, is translated into a SQLite `TEXT` field in the
 in-memory database).
 ```
+
+Note the YAML "preamble" at the beginning of the Markdown file, started and ended with three dashes (`---`).
+
+Also note how the `author` field simply has the name `michael` attached to it. Under the hood, this is the primary key reference to the relevant `Author` model instance to attach to this `Post` instance (i.e. this refers to our earlier defined `michael.yml` instance).
+
+## Step 5: Define your templates
+**Statik** uses the [Jinja2](http://jinja.pocoo.org/) templating engine under the hood, so Python developers with Jinja2 experience, and those familiar with the Django templating engine, shouldn't have a hard time writing **Statik** templates. For more detailed information, see the [Jinja2 documentation](http://jinja.pocoo.org/docs/dev/templates/).
+
+#### Sample template: `templates/base.html`
+```html+jinja
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{% block title %}{% if page_title %}{{ page_title }}{% else %}My Blog{% endif %}{% endblock %}</title>
+</head>
+<body>
+  <div class="container">
+    {% block body %}{% endblock %}
+  </div>
+</body>
+</html>
+```
+
+This defines our generic web page layout that we'll apply across all of our different kinds of pages. It allows us to avoid having to rewrite all of this code over and over again for all of our templates, only varying the parts that change depending on what kind of page we're displaying.
+
+#### Sample template: `templates/home.html`
+```html+jinja
+{% extends "base.html" %}
+
+{% block body %}
+  <h1>Welcome to My Blog!</h1>
+  <p>These are my latest posts</p>
+  <ul>
+    {% for post in posts %}
+      <li><a href="{% url "post", post %}">{{ post.title }}</a></li>
+    {% endfor %}
+  </ul>
+{% endblock %}
+```
+
+This is a more complex template (to represent our home page/primary landing page), so let's go through it step by step:
+* `{% extends "base.html" %}` - Tells the template engine to base our current template on the `base.html` file we
+  defined previously.
+* `{% block body %}...{% endblock %}` - This tells the template engine to insert whatever's inside the block into the
+  block named `body`, which we defined in our `base.html` file.
+* `{% for post in posts %}...{% endfor %}` - This is a `for` loop that iterates over a list variable called `posts`,
+  which we will define when we define our **views** (see below).
+* `{% url "post", post %}` - This tells the template engine to render a relative URL using the view called `post` (which
+  we will define a little later), passing the current `post` object to that view when rendering the URL.
+* `{{ post.title }}` - Outputs the current `for` loop iteration's `post` object's `title` field value.
+
+#### Sample template: `templates/post.html`
+```html+jinja
+{% extends "base.html" %}
+
+{% block body %}
+  <h1>{{ post.title }}</h1>
+  <div class="content">
+    {{ post.content|safe }}
+  </div>
+{% endblock %}
+```
+
+This template defines how we'll be rendering individual posts, and is similar in structure to our `home.html` template in how it overrides the `base.html` page, but defines different inner content inside the `body` block.
+
+You'll notice that we're passing the `post.content` variable contents through the `safe` filter here - this is because our Markdown content is generated as pure HTML, and the Jinja2 templating engine automatically escapes HTML content by default. We're telling Jinja2 here that our `post.content` field's contents are safe to render without escaping here.
