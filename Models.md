@@ -23,31 +23,79 @@ The following standard field types are currently supported:
 * `Content` - A `Text` field whose contents are automatically interpreted as Markdown content from the main content of a Markdown file.
 
 ## One-to-Many and Many-to-One Relationships
-Standard SQL foreign key relationships are supported in the following way: if you have two models defined, say `ModelA` and `ModelB`, where `ModelA` is defined as:
+Standard SQL foreign key relationships are supported in the following way: if you have two models defined, say `Post` and `Author`, where `Author` is defined as:
 
 ```yaml
-field1: String
-field2: Integer
+# models/Author.yml
+first-name: String
+last-name: String
+email: String
 ```
 
-and `ModelB` is defined as:
+and `Post` is defined as:
 
 ```yaml
-field1: Integer
-model-a: ModelA
+# models/Post.yml
+title: String
+author: Author
 ```
 
-you will see that `ModelB` has a `FOREIGN KEY` relationship to `ModelA` on the field `model-a`. This allows you to query the related model in your views' queries:
+you will see that `Post` has a `FOREIGN KEY` relationship to `Author` on the field `author`. This allows you to query the related model in your views' queries:
 
 ```yaml
 # yourview.yml
 # ...
 context:
   dynamic:
-    model-b: session.query(ModelB).filter(ModelB.field1 == 1).first()
+    posts: session.query(Post).all()
 ```
 
 ```html+jinja
 <!-- yourtemplate.html -->
-{{ model_b.model_a.field2 }}
+{{ posts[0].author.first_name }}
+```
+
+### Reverse Relationships
+To define a "reverse" relationship (i.e. backwards from the foreign model), simply do the following:
+
+```yaml
+# models/Post.yml
+title: String
+author: Author -> posts
+```
+
+This allows you to perform such queries:
+
+```html+jinja
+<!-- yourtemplate.html -->
+{% for post in author.posts %}
+  <!-- ... -->
+{% endfor %}
+```
+
+## Many-to-Many Relationships
+Defining many-to-many relationships is just as easy:
+
+```yml
+# models/Post.yml
+title: String
+tags: Tag[] -> posts
+```
+
+```yml
+# models/Tag.yml
+name: String
+```
+
+The syntax `<ForeignModel>[]` with the `[]` brackets indicates to **Statik** that this field must be considered to be a many-to-many relationship. As you can also see in the example above, the `Tag` model will now have a *reverse* relationship called `posts` for easy lookup of the posts associated with the tag:
+
+```html+jinja
+<!-- yourtemplate.html -->
+{% for tag in post.tags %}
+  <!-- do something with tag -->
+{% endfor %}
+
+{% for post in tag.posts %}
+  <!-- do something with post -->
+{% endfor %}
 ```
