@@ -23,3 +23,13 @@ Firstly, [install `virtualenv` on your operating system](https://virtualenv.pypa
 # Check that it's installed properly
 > statik --help
 ```
+
+## Global Installation
+Not really recommended, but definitely the easiest way to get **Statik** going without having to activate virtual environments. Make sure you've got Python 3 available on your command line, and that `PIP` is installed, then do the following:
+
+```bash
+> pip install statik
+
+# On some systems, you may need sudo/root access to install Python packages globally
+> sudo pip install statik
+```
