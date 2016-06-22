@@ -7,5 +7,5 @@
 * [Simple project setup walk-through](Walkthrough)
 * [Models](Models)
 * [Data](Data)
-* Templating engine
-* Views
+* Templating engine (TBD)
+* Views (TBD)
