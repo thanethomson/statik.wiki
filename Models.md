@@ -22,6 +22,8 @@ The following standard field types are currently supported:
 * `Boolean` - Simple boolean true/false value field
 * `Content` - A `Text` field whose contents are automatically interpreted as Markdown content from the main content of a Markdown file.
 
+**NOTE**: Only one `Content` field is allowed per model. This is because there's no way at the moment for **Statik** to know which field to populate from your Markdown file's Markdown content (the content outside of the YAML preamble).
+
 ## Primary Keys
 By default, every model will have a `pk` field of type `String` added to it when it is created. This field will be populated with the file name (minus the extension) of the model instance file in your `data/` folder.
 
