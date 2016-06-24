@@ -9,3 +9,4 @@
 * [Data](Data)
 * Templating engine (TBD)
 * Views (TBD)
+* Assets (TBD)
