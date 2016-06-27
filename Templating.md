@@ -44,3 +44,22 @@ When your template is rendered, it will contain the following HTML content:
 </body>
 </html>
 ```
+
+### Dynamic Context Variables
+Dynamic context variables are probably the most powerful feature of **Statik**, where you can define [SQLAlchemy](http://www.sqlalchemy.org/) queries to query your project's data in versatile ways to insert into your templates.
+
+Here's an example `config.yml` file that defines a global dynamic variable called `authors`, which is effectively a string containing a SQLAlchemy query. This query is executed when **Statik** builds your project, prior to rendering your views.
+
+```yaml
+# config.yml
+# ...
+context:
+  dynamic:
+    authors: session.query(Author).all()
+```
+
+The first thing to notice here is that we're writing actual *Python code* in our dynamic variables. One could use Python features such as list comprehension here, lambdas, etc. The result of whatever we write here gets put directly in to the dynamic variable `authors` (technically, this means we could just write straight Python code here, such as mathematical operations and the like, but it's generally more versatile to use this to query our in-memory SQLAlchemy database).
+
+The second thing to notice here is that there are many variables and classes exposed when executing the Python code. For one, there's a `session` variable that we're using in the query that is exposed from the global scope - this is a standard SQLAlchemy [session object](http://docs.sqlalchemy.org/en/rel_1_0/orm/session_basics.html).
+
+Next, you'll see that your `Author` model is exposed as a global variable and is accessible from your dynamic context variables too. In fact, all of your models are represented in global scope by SQLAlchemy models derived from a common `Base` object. See the [SQLAlchemy ORM Tutorial](http://docs.sqlalchemy.org/en/rel_1_0/orm/tutorial.html) for more details.
