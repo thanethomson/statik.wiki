@@ -1,4 +1,19 @@
-**Statik** aims to be a multi-purpose static web site generator for developers. The main reason for building it is that too many existing static web site generators are geared solely towards building blogs, where sometimes you need something a little more generic.
+**Statik** aims to be a simple, yet powerful, generic static web site generator.
+Instead of forcing you to adhere to a particular data structure/model (like the
+standard blog data model, with posts, pages and tags),
+**Statik** allows you to define your own data models in YAML format, and
+instances of those data models either in YAML or Markdown. This is all loaded
+into an in-memory [SQLAlchemy](http://www.sqlalchemy.org/) SQLite database
+when rendering your *views*.
+
+Then, code up your templates using the [Jinja2](http://jinja.pocoo.org/)
+templating engine (very similar to the Django templating engine).
+
+Finally, define your *views* (either complex or simple) in YAML format,
+telling **Statik** how to render your data and templates to specific URLs for
+your shiny new static web site. Write queries for your views in SQLAlchemy's
+[ORM syntax](http://docs.sqlalchemy.org/en/rel_1_0/orm/tutorial.html) to
+make your life easier.
 
 ## Contents
 * [Installation](Installation)
