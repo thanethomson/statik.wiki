@@ -9,5 +9,4 @@
 * [Models](Models)
 * [Data](Data)
 * [Templating engine](Templating)
-* Views (TBD)
-* Assets (TBD)
+* [Views](Views)
