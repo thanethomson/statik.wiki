@@ -5,6 +5,7 @@
 ## Contents
 * [Installation](Installation)
 * [Simple project setup walk-through](Walkthrough)
+* [Project configuration](Project-configuration)
 * [Models](Models)
 * [Data](Data)
 * [Templating engine](Templating)
