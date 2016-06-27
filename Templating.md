@@ -2,6 +2,11 @@
 
 This guide will only cover the basics of **Jinja2** templating with **Statik** context variables. For more details, the [Jinja2 Template Designer Documentation](http://jinja.pocoo.org/docs/dev/templates/) will help.
 
+## Contents
+* [Variables](Templating#variables)
+* [Template Tags](Templating#template-tags)
+* [Filters](Templating#filters)
+
 ## Variables
 One of the most powerful features of any templating engine is its ability to embed variable values when rendering the templates. **Statik** template variables can come from two different places:
 
