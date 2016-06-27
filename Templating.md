@@ -55,11 +55,59 @@ Here's an example `config.yml` file that defines a global dynamic variable calle
 # ...
 context:
   dynamic:
-    authors: session.query(Author).all()
+    authors: session.query(Author).order_by(Author.last_name.asc()).all()
 ```
 
+#### It's Python Code!
 The first thing to notice here is that we're writing actual *Python code* in our dynamic variables. One could use Python features such as list comprehension here, lambdas, etc. The result of whatever we write here gets put directly in to the dynamic variable `authors` (technically, this means we could just write straight Python code here, such as mathematical operations and the like, but it's generally more versatile to use this to query our in-memory SQLAlchemy database).
 
+#### Accessible Global Variables
 The second thing to notice here is that there are many variables and classes exposed when executing the Python code. For one, there's a `session` variable that we're using in the query that is exposed from the global scope - this is a standard SQLAlchemy [session object](http://docs.sqlalchemy.org/en/rel_1_0/orm/session_basics.html).
 
 Next, you'll see that your `Author` model is exposed as a global variable and is accessible from your dynamic context variables too. In fact, all of your models are represented in global scope by SQLAlchemy models derived from a common `Base` object. See the [SQLAlchemy ORM Tutorial](http://docs.sqlalchemy.org/en/rel_1_0/orm/tutorial.html) for more details.
+
+#### Dynamic Context Variables Example
+Say, for example, you've got 2 instances of your `Author` model:
+
+```yaml
+# data/Author/michael.yml
+first-name: Michael
+last-name: Anderson
+email: manderson@somewhere.com
+```
+
+and
+
+```yaml
+# data/Author/andrew.yml
+first-name: Andrew
+last-name: Michaels
+email: amichaels@somewhere.com
+```
+
+And you've got a template that makes use of your `authors` dynamic context variable as follows:
+
+```html+jinja
+<!-- ... -->
+
+<ul class="authors-list">
+  {% for author in authors %}
+    <li><a href="mailto:{{ author.email }}">{{ author.first_name }} {{ author.last_name }}</a></li>
+  {% endfor %}
+</ul>
+
+<!-- ... -->
+```
+
+This will ultimately render to the following HTML code:
+
+```html
+<!-- ... -->
+
+<ul class="authors-list">
+  <li><a href="mailto:manderson@somewhere.com">Michael Anderson</a></li>
+  <li><a href="mailto:amichaels@somewhere.com">Andrew Michaels</a></li>
+</ul>
+
+<!-- ... -->
+```
