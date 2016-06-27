@@ -23,6 +23,11 @@ Create a `config.yml` file in the root of your project, with the following (YAML
 ```yaml
 project-name: My Project's Name
 base-path: /
+context:
+  static:
+    site-title: My Site Title
+  dynamic:
+    all-authors: session.query(Author).all()
 ```
 
 #### `project-name`
@@ -30,6 +35,9 @@ This is purely for informational purposes.
 
 #### `base-path`
 Sometimes you'll want to serve your generated static site from a non-root location on your web server (e.g. `http://somewhere.com/mysite/` instead of from `http://somewhere.com`). **Statik** generates URLs in a relative manner, so this `base-path` value is prepended to all generated URLs in your templates.
+
+#### `context`
+This variable defines `static` and `dynamic` context that is accessible from any of your templates (not just from specific views). The `static` variables are provided as-is into your templates, whereas you define actual Python SQLAlchemy query code in the `dynamic` variables (this is prepopulated before rendering the templates).
 
 ## Step 3: Define your data models
 **Statik** uses [SQLAlchemy](http://www.sqlalchemy.org/) under the hood to build up an in-memory SQLite database from which your views and templates can execute queries. You define your models in YAML format.
