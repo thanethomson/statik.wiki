@@ -111,3 +111,79 @@ This will ultimately render to the following HTML code:
 
 <!-- ... -->
 ```
+
+## Template Tags
+**Statik** provides two additional [template tag extensions](http://jinja.pocoo.org/docs/dev/templates/#extensions):
+
+### `{% url "view-name"[, optional_param] %}`
+This tag renders the URL for the view with the specified name. See [Views](Views) for detailed information on **Statik**'s views system. This tag always renders **relative URLs**.
+
+To render a simple view, only the view name is needed:
+
+```html+jinja
+<!-- my-simple-template.html -->
+<!-- The following link refers to a view called "home" (views/home.yml). -->
+Let's go <a href="{% url "home" %}">home</a>.
+```
+
+Complex views usually require a parameter/variable from which to generate the full path:
+
+```html+jinja
+<!-- my-complex-template.html -->
+<!-- The following link assumes there's a view called "post" (views/post.yml) that takes
+     a single variable (post) as a parameter, from which it generates the URL for the view -->
+Let's see what the <a href="{% url "post.yml", post %}">post</a> looks like.
+```
+
+If your project has a non-standard `base-path` configuration parameter (see [Project configuration](Project-configuration)), the `url` tag will automatically prepend this to the generated link.
+
+### `{% asset "relative/path/to/asset.js" %}`
+This is a shortcut function to help in rendering the appropriate relative URL to the given asset in your project's `assets.dest` configuration parameter.
+
+For example, if your project's source `assets` folder is structured as follows:
+
+```
+assets/
+assets/js/
+assets/js/jquery.min.js
+assets/css/reset.css
+assets/css/styles.css
+assets/images/logo.jpg
+```
+
+and you wanted to refer to `jquery.min.js` and the two CSS files from your HTML template, you could simply just do the following:
+
+```html+jinja
+<!DOCTYPE html>
+<html>
+<head>
+  <!-- ... -->
+  <link rel="stylesheet href="{% asset "css/reset.css" %}" />
+  <link rel="stylesheet href="{% asset "css/styles.css" %}" />
+</head>
+<body>
+  <img src="{% asset "images/logo.jpg" %}" />
+  <script src="{% asset "js/jquery.min.js" %}"></script>
+</body>
+</html>
+```
+
+Depending on how you've configured your project's `assets.dest` parameter (see the relevant section in the [project configuration](Project-configuration#dest) documentation), this `asset` tag will automatically render the appropriate **relative** URL for the asset file you're requesting.
+
+## Filters
+**Statik** also provides an additional [filter](http://jinja.pocoo.org/docs/dev/templates/#filters) for your convenience.
+
+### `date`
+Allows you to render a `DateTime` (Python's `datetime`) object as a string using the standard Python [`strftime`](https://docs.python.org/3.5/library/datetime.html#strftime-strptime-behavior) conventions.
+
+For example, if you've got the following template content:
+
+```html+jinja
+Post was published on {{ post.published|date("%Y-%m-%d") }}
+```
+
+and the `post` variable has a timestamp of the 24th of June 2016, you'll get the following output:
+
+```html
+Post was published on 2016-06-24
+```
