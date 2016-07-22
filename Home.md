@@ -23,4 +23,4 @@ make your life easier.
 * [Data](Data)
 * [Templating engine](Templating)
 * [Views](Views)
-* Custom template tags and filters (todo)
+* [Custom template tags and filters](Custom-template-tags-and-filters)
