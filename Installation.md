@@ -9,6 +9,7 @@ Firstly, [install `virtualenv` on your operating system](https://virtualenv.pypa
 > cd /path/to/your/desired/virtualenv/folder
 
 # Create the virtual environment, but explicitly specify to use Python 3
+# (If you want to use Python 2.7+, do: "virtualenv -p python2 ." instead)
 > virtualenv -p python3 .
 
 # Activate the virtual environment
