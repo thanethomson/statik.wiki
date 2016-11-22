@@ -163,8 +163,8 @@ and you wanted to refer to `jquery.min.js` and the two CSS files from your HTML 
 <html>
 <head>
   <!-- ... -->
-  <link rel="stylesheet href="{% asset "css/reset.css" %}" />
-  <link rel="stylesheet href="{% asset "css/styles.css" %}" />
+  <link rel="stylesheet" href="{% asset "css/reset.css" %}" />
+  <link rel="stylesheet" href="{% asset "css/styles.css" %}" />
 </head>
 <body>
   <img src="{% asset "images/logo.jpg" %}" />
