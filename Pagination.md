@@ -73,7 +73,7 @@ path: /some/path
 template: mypagedtemplateexample
 context:
   dynamic:
-    somevar: paginate(session.query(SomeVar))
+    somevar: paginate(session.query(SomeVar), 10)
 ```
 
 **Note**: rendering a paginated variable in a complex path results in loss of access to the `Paginator` object itself (only the individual pages are returned in the path variable). In the case of rendering paginated variables in your template context, you will get direct access to an instance of a `Paginator` class.
