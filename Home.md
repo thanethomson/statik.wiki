@@ -24,3 +24,4 @@ make your life easier.
 * [Templating engine](Templating)
 * [Views](Views)
 * [Custom template tags and filters](Custom-template-tags-and-filters)
+* [How-to: Pagination](Pagination-how-to)
