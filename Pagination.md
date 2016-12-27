@@ -117,6 +117,8 @@ Encapsulates a single page of paged items. Iterating through an instance of the 
 
 #### Properties
 * `count`: The number of items in this page.
+* `has_next`: Returns `True` if there is another page after this one, otherwise `False`.
+* `has_previous`: Returns `True` if this page has a preceding page, otherwise `False`.
 * `items`: An iterable list of the actual items for this page.
 * `items_per_page`: The maximum number of items on a single page.
 * `number`: The number of this page (indexed from 1).
@@ -125,7 +127,3 @@ Encapsulates a single page of paged items. Iterating through an instance of the 
 * `paginator`: Provides access to the original `Paginator` class instance.
 * `total_items`: The total number of items in the paginator.
 * `total_pages`: The total number of pages in the paginator.
-
-#### Methods
-* `has_previous()`: Returns `True` if this page has a preceding page, otherwise `False`.
-* `has_next()`: Returns `True` if there is another page after this one, otherwise `False`.
