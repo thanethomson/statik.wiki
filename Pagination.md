@@ -7,7 +7,7 @@ For example, let's say you have a set of blog posts that you want paginated at 1
 
 ```yaml
 path:
-  template: /posts/{{ page.number }}
+  template: /posts/{{ page }}
   for-each:
     page: paginate(session.query(Post).order_by(Post.published.desc()), 10)
 template: post-pages
