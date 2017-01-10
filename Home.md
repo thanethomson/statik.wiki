@@ -25,3 +25,4 @@ make your life easier.
 * [Views](Views)
 * [Custom template tags and filters](Custom-template-tags-and-filters)
 * [Pagination](Pagination)
+* [Themes](Themes)
