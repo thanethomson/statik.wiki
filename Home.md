@@ -27,6 +27,7 @@ life easier.
   * [Jinja2 templates](Jinja2-templates)
   * [Mustache templates](Mustache-templates)
 * [Views](Views)
+* [Querying data](Querying-data)
 * [Custom template tags and filters](Custom-template-tags-and-filters)
 * [Pagination](Pagination)
 * [Themes](Themes)
