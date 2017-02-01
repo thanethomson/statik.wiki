@@ -30,3 +30,4 @@ life easier.
 * [Custom template tags and filters](Custom-template-tags-and-filters)
 * [Pagination](Pagination)
 * [Themes](Themes)
+* [Safe mode](Safe-mode)
