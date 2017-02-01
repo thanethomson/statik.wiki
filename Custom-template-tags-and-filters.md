@@ -4,6 +4,8 @@ The [Jinja2](http://jinja.pocoo.org/) template engine supports custom template t
 2. Drop them into your project's `templatetags` directory.
 3. Use them in your templates!
 
+Note that, due to the nature of Mustache templating, there is no such template tag/filter system for Mustache.
+
 ## Custom Filters
 A filter allows you to pass a variable or expression through a particular function, and gives you a value on the output.
 
